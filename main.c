@@ -612,13 +612,22 @@ int main(int argc, char * argv[])
 						else if(cnt > info.sector_total - sec)
 							cnt = info.sector_total - sec;
 						if(!rock_flash_erase_lba_progress(&ctx, sec, cnt))
+						{
 							printf("Failed to erase flash\r\n");
+							return EXIT_FAILURE;
+						}
 					}
 					else
+					{
 						printf("The start sector is out of range\r\n");
+						return EXIT_FAILURE;
+					}
 				}
 				else
+				{
 					printf("Failed to detect flash\r\n");
+					return EXIT_FAILURE;
+				}
 			}
 			else if(!strcmp(argv[0], "read") && (argc == 4))
 			{
@@ -664,13 +673,22 @@ int main(int argc, char * argv[])
 					if(sec < info.sector_total)
 					{
 						if(!rock_flash_write_lba_from_file_progress(&ctx, sec, info.sector_total, argv[1]))
+						{
 							printf("Failed to write flash\r\n");
+							return EXIT_FAILURE;
+						}
 					}
 					else
+					{
 						printf("The start sector is out of range\r\n");
+						return EXIT_FAILURE;
+					}
 				}
 				else
+				{
 					printf("Failed to detect flash\r\n");
+					return EXIT_FAILURE;
+				}
 			}
 			else
 				usage();
