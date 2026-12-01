@@ -1439,6 +1439,7 @@ int rock_flash_read_lba_to_file_progress(struct xrock_ctx_t * ctx, uint32_t sec,
 	if(!buf)
 	{
 		fclose(f);
+		remove(filename);
 		return 0;
 	}
 
@@ -1454,6 +1455,7 @@ int rock_flash_read_lba_to_file_progress(struct xrock_ctx_t * ctx, uint32_t sec,
 				free(buf);
 			if(f)
 				fclose(f);
+			remove(filename);
 			return 0;
 		}
 		if(fwrite(buf, 512, n, f) != n)
@@ -1462,6 +1464,7 @@ int rock_flash_read_lba_to_file_progress(struct xrock_ctx_t * ctx, uint32_t sec,
 				free(buf);
 			if(f)
 				fclose(f);
+			remove(filename);
 			return 0;
 		}
 		sec += n;
